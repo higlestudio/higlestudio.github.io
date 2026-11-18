@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import Logomark from '../../components/Logomark.astro';
+import Icona from '../../components/Icona.astro';
+---
+<Base lang="en" titolo="Higle Studio" altra="/minibrain/storia/" pagina="minibrain" automatica={false} nascosta minima>
+  <section class="vuoto mb-ponte">
+    <Logomark class="mb-ponte-mk" />
+    <div class="scopri-pillola"><a href="https://instagram.com/higlestudio" rel="noopener"><Icona nome="instagram" /><span class="pl-t">@higlestudio</span></a></div>
+  </section>
+</Base>
+<script>import { apriStorie } from '../../scripts/minibrain.ts'; apriStorie();</script>

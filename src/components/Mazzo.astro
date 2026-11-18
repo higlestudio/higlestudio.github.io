@@ -1,0 +1,15 @@
+---
+import { percorsi, testi, type Lang } from '../i18n';
+interface Props { lang: Lang; opere: any[]; evento?: string; giu?: boolean }
+const { lang, opere, evento, giu = false } = Astro.props;
+const carte = opere.slice(0, 4);
+---
+<a class:list={["mazzo", { "mazzo-giu": giu }]} href={percorsi[lang].archivio} data-evento={evento} aria-label={`${testi[lang].mazzo}: ${carte.map((o) => o.data.titolo).join(', ')}`}>
+  {carte.map((o) => (
+    <figure class="mazzo-carta">
+      <img src={`/carte/${o.id}.webp`} alt="" width="480" height="480" loading="lazy" decoding="async" />
+      <figcaption>{o.data.titolo}</figcaption>
+    </figure>
+  ))}
+</a>
+<script>import '../scripts/mazzo.ts';</script>

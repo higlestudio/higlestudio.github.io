@@ -1,0 +1,41 @@
+---
+import Base from '../../layouts/Base.astro';
+import Freccia from '../Freccia.astro';
+import Icona from '../Icona.astro';
+import Mazzo from '../Mazzo.astro';
+import { percorsi, testi, type Lang } from '../../i18n';
+import { cicloInPrimoPiano, opere } from '../../dati';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = testi[lang];
+const p = percorsi[lang];
+const altra: Lang = lang === 'it' ? 'en' : 'it';
+const mazzo = (await opere((await cicloInPrimoPiano()).id)).slice(0, 4);
+---
+
+<Base lang={lang} titolo={`${t.mbTrovato} | Higle Studio`} altra={percorsi[altra].minibrain} pagina="minibrain" nascosta minima>
+  <section class="mb-apertura">
+    <h1 class="mb-t">{t.mbTrovato}</h1>
+    <video class="mb-video" src="/img/minibrain/minibrain.mp4" autoplay muted loop playsinline preload="auto" aria-label={t.mbVideo}></video>
+    <h2 class="mb-h" id="mb-storia">{t.mbStorie}</h2>
+  </section>
+
+  <section class="mb-storia" aria-labelledby="mb-storia">
+    <ol class="mb-passi">
+      {t.mbPassi.map((x, i) => <li><span class="mb-n">{i + 1}</span><span>{x}</span></li>)}
+    </ol>
+    <figure class="mb-qr"><img src="/img/minibrain/qr-storia.svg" width="29" height="29" alt="" /><figcaption>{t.mbQr}</figcaption></figure>
+    <button type="button" class="mb-cta mb-copia" data-evento="minibrain-copia" data-copiato={t.mbCopiato}>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"></path></svg><span class="mb-copia-t">{t.mbCopia}</span>
+    </button>
+    <a class="mb-cta mb-storie" href="https://instagram.com/higlestudio" rel="noopener" data-evento="minibrain-storie"><Icona nome="instagram" /><span>{t.mbApri}</span></a>
+    <p class="mb-nota">{t.mbRicondivido}</p>
+  </section>
+
+  <section class="mb-progetto" aria-labelledby="mb-progetto">
+    <h2 class="mb-h" id="mb-progetto">{t.mbProgetto}</h2>
+    <Mazzo lang={lang} opere={mazzo} evento="minibrain-progetto" />
+    <div class="scopri-pillola mb-vai"><a href={p.archivio} data-evento="minibrain-progetto"><span class="pl-t">{t.mbVai}</span><Freccia /></a></div>
+  </section>
+</Base>
+<script>import '../../scripts/minibrain.ts';</script>
