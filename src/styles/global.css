@@ -75,7 +75,8 @@ html.intro .ingresso, html.intro-resto .ingresso, .ingresso.esce { display: grid
 .ingresso svg { width: min(64vw, 420px); height: auto; overflow: visible; display: block; }
 .ingresso svg path { transform-box: fill-box; transform-origin: 50% 50%; }
 html.intro .ingresso svg { visibility: hidden; }
-html.intro, html.intro body, html.intro-resto, html.intro-resto body { overflow: hidden; touch-action: none; }
+html.intro, html.intro-resto { overflow: hidden; }
+html.intro, html.intro body, html.intro-resto, html.intro-resto body { touch-action: none; }
 
 body[data-pagina="home"] { padding-top: 0; }
 
@@ -118,8 +119,8 @@ html.intro .nv-boddi, html.intro-resto .nv-boddi { translate: 0 45lvh; }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .nuvole { view-timeline: --nuvole block; }
-    .nv { animation-name: nv-sale; animation-timing-function: cubic-bezier(.4, 0, .6, 1); animation-fill-mode: both; animation-timeline: --nuvole; animation-range: contain 0% contain 100%; }
-    .nv-testo { animation-name: nv-appare; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --nuvole; animation-range: contain 45% contain 80%; }
+    html:not(.intro, .intro-resto) .nv { animation-name: nv-sale; animation-timing-function: cubic-bezier(.4, 0, .6, 1); animation-fill-mode: both; animation-timeline: --nuvole; animation-range: contain 0% contain 100%; }
+    html:not(.intro, .intro-resto) .nv-testo { animation-name: nv-appare; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --nuvole; animation-range: contain 45% contain 80%; }
   }
 }
 @keyframes nv-sale { to { transform: translate3d(calc(var(--dx) * 100vw), calc(var(--v) * -100lvh), 0); } }
@@ -414,6 +415,7 @@ html.intro .nv-boddi, html.intro-resto .nv-boddi { translate: 0 45lvh; }
 }
 
 body[data-pagina="minibrain"] { --cima: #E9EAE5; padding-top: 0; }
+@media (max-width: 899px) { body:has(.racconto)::before { height: var(--testa); } }
 .mb-apertura { --fondo: #E9EAE5; position: relative; min-height: 100svh; box-sizing: border-box; background: var(--fondo); color: var(--nero); padding: 48px var(--g) 36px; display: grid; grid-template-rows: auto 1fr auto; text-align: center; }
 .mb-apertura > :not(.mb-video) { position: relative; z-index: 1; }
 .mb-t { margin: 0; font-family: var(--display); font-weight: 700; font-size: clamp(52px, 15vw, 140px); line-height: .92; }
