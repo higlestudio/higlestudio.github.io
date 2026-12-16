@@ -415,7 +415,7 @@ html.intro .nv-boddi, html.intro-resto .nv-boddi { translate: 0 45lvh; }
 }
 
 body[data-pagina="minibrain"] { --cima: #E9EAE5; padding-top: 0; }
-@media (max-width: 899px) { body:has(.racconto)::before { height: var(--testa); } }
+@media (max-width: 899px) { body:has(.racconto)::before { height: var(--testa); pointer-events: auto; } }
 .mb-apertura { --fondo: #E9EAE5; position: relative; min-height: 100svh; box-sizing: border-box; background: var(--fondo); color: var(--nero); padding: 48px var(--g) 36px; display: grid; grid-template-rows: auto 1fr auto; text-align: center; }
 .mb-apertura > :not(.mb-video) { position: relative; z-index: 1; }
 .mb-t { margin: 0; font-family: var(--display); font-weight: 700; font-size: clamp(52px, 15vw, 140px); line-height: .92; }
