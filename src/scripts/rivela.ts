@@ -1,11 +1,6 @@
-const html = document.documentElement;
-const movimento = matchMedia('(prefers-reduced-motion: no-preference)').matches;
+import { pronta } from './pronta';
 
-const pronta = () => new Promise<void>((ok) => {
-  if (!html.matches('.intro, .intro-resto')) return ok();
-  const o = new MutationObserver(() => { if (!html.matches('.intro, .intro-resto')) { o.disconnect(); ok(); } });
-  o.observe(html, { attributes: true, attributeFilter: ['class'] });
-});
+const movimento = matchMedia('(prefers-reduced-motion: no-preference)').matches;
 
 const tutti = <T extends HTMLElement = HTMLElement>(sel: string) => [...document.querySelectorAll<T>(sel)];
 

@@ -28,7 +28,7 @@ document.addEventListener('click', (e) => {
 const blocchi = [...document.querySelectorAll<HTMLElement>('.rt .rb')];
 if (blocchi.length) {
   const voci: [HTMLElement, string][] = blocchi.map((b, i) => [b, i === 0 ? 'statement' : nome(b.querySelector('h4')?.textContent ?? String(i))]);
-  const fine = blocchi.at(-1)!.querySelector<HTMLElement>(':scope > div.statement:nth-of-type(2)');
+  const fine = blocchi[blocchi.length - 1].querySelector<HTMLElement>(':scope > div.statement:nth-of-type(2)');
   if (fine) voci.push([fine, 'domanda-finale']);
   const nomi = new Map(voci);
   const guarda = new IntersectionObserver((righe) => righe.forEach((r) => {

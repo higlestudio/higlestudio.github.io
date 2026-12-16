@@ -19,7 +19,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 html, body { background: var(--nero); color: var(--carta); overscroll-behavior-y: none; }
 html { scrollbar-gutter: stable; }
-.cima { position: fixed; z-index: 9; top: 0; left: 0; right: 0; height: max(1px, env(safe-area-inset-top, 0px)); background: var(--cima, var(--nero)); pointer-events: none; }
+.cima { display: none; position: fixed; z-index: 9; top: 0; left: 0; right: 0; height: max(1px, env(safe-area-inset-top, 0px)); background: var(--cima, var(--nero)); pointer-events: none; }
 body { overflow-x: clip; margin: 0; padding-top: var(--testa); font-family: var(--font); font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
 a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
@@ -417,7 +417,8 @@ html.intro .nv-boddi, html.intro-resto .nv-boddi { translate: 0 45lvh; }
 }
 
 body[data-pagina="minibrain"] { --cima: #E9EAE5; padding-top: 0; }
-@media (max-width: 899px) { body:has(.racconto) .cima { height: var(--testa); pointer-events: auto; } }
+body[data-pagina="minibrain"] .cima { display: block; }
+@media (max-width: 899px) { body:has(.racconto) .cima { display: block; height: var(--testa); pointer-events: auto; } }
 .mb-apertura { --fondo: #E9EAE5; position: relative; min-height: 100svh; box-sizing: border-box; background: var(--fondo); color: var(--nero); padding: 48px var(--g) 36px; display: grid; grid-template-rows: auto 1fr auto; text-align: center; }
 .mb-apertura > :not(.mb-video) { position: relative; z-index: 1; }
 .mb-t { margin: 0; font-family: var(--display); font-weight: 700; font-size: clamp(52px, 15vw, 140px); line-height: .92; }
@@ -485,4 +486,33 @@ body[data-pagina="minibrain"] { --cima: #E9EAE5; padding-top: 0; }
   .mb-t { font-size: clamp(52px, 8vw, 120px); }
   .mb-storia { width: min(100%, 560px); margin-inline: auto; padding-inline: 0; border-bottom: 0; }
   .mb-progetto { border-top: 1px solid var(--linea); }
+}
+
+@supports not (height: 1svh) {
+  .nuvole { height: 200vh; }
+  .nv-scena { height: 100vh; }
+  .nv { width: min(calc(var(--w) * 1vw), calc(var(--w) * .46vh)); }
+  .nv-boddi { --larg: min(95vw, 45vh); top: 29vh; }
+  html.intro .nv-boddi, html.intro-resto .nv-boddi { translate: 0 45vh; }
+  .vuoto, .nl-grazie { min-height: calc(100vh - var(--testa)); }
+  .mb-apertura, .vuoto.mb-ponte { min-height: 100vh; }
+  @media (min-width: 900px) {
+    .nv.solo-pc { width: min(calc(var(--w) * 1vw), calc(var(--w) * 2vh)); }
+    .nv-boddi { --larg: min(60vw, 48vh); top: 23vh; }
+    .opera { height: calc(100vh - var(--testa)); }
+    .rg { height: calc(100vh - var(--testa)); }
+  }
+}
+@supports not (overflow: clip) {
+  body { overflow-x: hidden; }
+  .nv-scena, .mazzo-home, .mb-apertura, .mb-progetto { overflow: hidden; }
+}
+@supports not (width: round(down, 1px, 1px)) {
+  @media (min-width: 900px) {
+    .op-pagina > .op-foto { width: min(calc((100vh - var(--testa) - 40px) * 4 / 3), 78vw); }
+    .op-pagina:not(:has(.trattini)) > .op-foto { width: min(calc((100vh - var(--testa)) * 4 / 3), 78vw); }
+  }
+}
+@supports not (color: color-mix(in srgb, red, blue)) {
+  .pn-group a { color: #746F68; }
 }
