@@ -85,6 +85,7 @@ const grafoJson = JSON.stringify(grafo).replace(/</g, '\\u003c');
   {LANCIATO && <script is:inline async data-goatcounter="https://higlestudio.goatcounter.com/count" src="https://gc.zgo.at/count.v5.js" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ" crossorigin="anonymous"></script>}
 </head>
 <body data-pagina={pagina}>
+  <div class="cima" aria-hidden="true"></div>
   <div class="cur" aria-hidden="true"><span class="cur-t">{t.apri}</span><span class="cur-frecce"><Freccia verso="sinistra" /><Freccia verso="destra" /></span></div>
   <slot name="prima" />
   {!minima && <nav class="pill-nav" aria-label={t.menu}>
